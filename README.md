@@ -52,6 +52,7 @@ and [TypeScript](https://github.com/pfusik/qoa-fu/blob/master/transpiled/QOA.ts)
 - [Cl Qoa](https://shinmera.github.io/cl-qoa/) - Common Lisp
 - [Resona QOA](https://github.com/MatusOllah/resona/tree/main/codec/qoa) - Pure Go decoder and encoder implementation
 - [QOAMAX](https://github.com/BlobCodes/qoamax) - High-Quality QOA Encoder/Decoder Library and CLI tool
+- [GlaireDaggers/FPGA](https://github.com/phoboslab/qoa/issues/84) - FPGA MyHDL QOA decoder implementation
 
 ## QOA Support in Other Software
 
@@ -61,5 +62,7 @@ and [TypeScript](https://github.com/pfusik/qoa-fu/blob/master/transpiled/QOA.ts)
 - [Qmmp](https://github.com/TTK-qmmp/qmmp-qoa) - supports decoding QOA samples
 - [Visual Studio Code](https://github.com/microsoft/vscode): supports playing QOA files with the [QOA Preview extension](https://github.com/braheezy/vscode-qoa-preview)
 - [OpenCubicPlayer](https://github.com/mywave82/opencubicplayer) - supports playing QOA files
-- [file](https://github.com/file/file): identify QOA files
+- [file](https://github.com/file/file) - identify QOA files
+- [NeoBAE](https://github.com/zefie/NeoBAE) - audio engine and MIDI synthesizer, supports QOA
+- [Audio Weaver](https://dspconcepts.com/en/audio-weaver) - supports QOA playback since 8.2026.2
   
