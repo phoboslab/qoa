@@ -265,17 +265,21 @@ This is all done with fixed point integers. Hence the right-shifts when updating
 the weights and calculating the prediction. */
 
 static int qoa_lms_predict(qoa_lms_t *lms) {
-	int prediction = 0;
+	long long prediction = 0;
 	for (int i = 0; i < QOA_LMS_LEN; i++) {
-		prediction += lms->weights[i] * lms->history[i];
+		prediction += (long long) lms->weights[i] * lms->history[i];
 	}
-	return prediction >> 13;
+	return (int) (prediction >> 13);
 }
 
 static void qoa_lms_update(qoa_lms_t *lms, int sample, int residual) {
 	int delta = residual >> 4;
 	for (int i = 0; i < QOA_LMS_LEN; i++) {
-		lms->weights[i] += lms->history[i] < 0 ? -delta : delta;
+		long long w = (long long) lms->weights[i] +
+				(lms->history[i] < 0 ? -delta : delta);
+		if (w > 32767) w = 32767;
+		if (w < -32768) w = -32768;
+		lms->weights[i] = (int) w;
 	}
 
 	for (int i = 0; i < QOA_LMS_LEN-1; i++) {
@@ -428,11 +432,11 @@ unsigned int qoa_encode_frame(const short *sample_data, qoa_desc *qoa, unsigned 
 
 					/* If the weights have grown too large, we introduce a penalty
 					here. This prevents pops/clicks in certain problem cases */
-					int weights_penalty = ((
-						lms.weights[0] * lms.weights[0] + 
-						lms.weights[1] * lms.weights[1] + 
-						lms.weights[2] * lms.weights[2] + 
-						lms.weights[3] * lms.weights[3]
+					long long weights_penalty = ((
+						(long long) lms.weights[0] * lms.weights[0] +
+						(long long) lms.weights[1] * lms.weights[1] +
+						(long long) lms.weights[2] * lms.weights[2] +
+						(long long) lms.weights[3] * lms.weights[3]
 					) >> 18) - 0x8ff;
 					if (weights_penalty < 0) {
 						weights_penalty = 0;
@@ -441,7 +445,7 @@ unsigned int qoa_encode_frame(const short *sample_data, qoa_desc *qoa, unsigned 
 					long long error = (sample - reconstructed);
 					qoa_uint64_t error_sq = error * error;
 
-					current_rank += error_sq + weights_penalty * weights_penalty;
+					current_rank += error_sq + (qoa_uint64_t) weights_penalty * (qoa_uint64_t) weights_penalty;
 					#ifdef QOA_RECORD_TOTAL_ERROR
 						current_error += error_sq;
 					#endif
